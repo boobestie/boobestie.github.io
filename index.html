@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#CDEDD6">
+<title>boobestie: make a friend, stay a ghost</title>
+<meta name="description" content="boobestie is an anonymous way to make a new friend, anywhere in the world. No photos, no phone number, no real names. You answer 11 questions and meet one bestie at 11:11.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="boobestie: make a friend, stay a ghost">
+<meta property="og:description" content="An anonymous way to make one new friend: 11 questions, one match at 11:11. No photos, no phone number, no real names.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=7">
+</head>
+<body>
+
+<!-- drawing parts: the ghost's body, arms and faces, reused by every drawing on the page -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="g-body" viewBox="0 0 120 150">
+    <path d="M20 126C19 96 16 66 24 44C32 20 47 10 60 10C73 10 88 20 96 44C104 66 101 96 100 126Q90 141 80 126Q70 141 60 126Q50 141 40 126Q30 141 20 126Z"/>
+  </symbol>
+  <symbol id="g-arms" viewBox="0 0 120 150">
+    <path d="M25 78C14 79 8 87 9 94C15 96 22 92 25 89Z"/>
+    <path d="M95 78C106 79 112 87 111 94C105 96 98 92 95 89Z"/>
+  </symbol>
+  <symbol id="g-face" viewBox="0 0 120 150">
+    <ellipse cx="38" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="82" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="48" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="72" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <circle cx="49.6" cy="57.8" r="1.5" fill="#fff"/>
+    <circle cx="73.6" cy="57.8" r="1.5" fill="#fff"/>
+    <path d="M55.5 70.5q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-face-r" viewBox="0 0 120 150">
+    <ellipse cx="47" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="89" cy="74" rx="6" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="56" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="79" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <circle cx="57.8" cy="57.8" r="1.5" fill="#fff"/>
+    <circle cx="80.8" cy="57.8" r="1.5" fill="#fff"/>
+    <path d="M63 70.5q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-face-l" viewBox="0 0 120 150">
+    <ellipse cx="31" cy="74" rx="6" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="73" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="41" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="64" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <circle cx="42.6" cy="57.8" r="1.5" fill="#fff"/>
+    <circle cx="65.6" cy="57.8" r="1.5" fill="#fff"/>
+    <path d="M48 70.5q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-face-up" viewBox="0 0 120 150">
+    <ellipse cx="38" cy="64" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="82" cy="64" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="48" cy="48" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="72" cy="48" rx="4.2" ry="5.8" fill="#161015"/>
+    <circle cx="49.4" cy="45.2" r="1.5" fill="#fff"/>
+    <circle cx="73.4" cy="45.2" r="1.5" fill="#fff"/>
+    <path d="M55.5 60q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="boobestie home">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="7" stroke-linejoin="round"/><use href="#g-face"/></svg>
+      boobestie
+    </a>
+    <a class="btn dark sm nav-cta" href="#name" tabindex="-1" aria-hidden="true">Get a ghost name</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== hero: one line, one ghost ===== -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1 class="h h1">Make a friend.<br>Stay a <em>ghost.</em></h1>
+      <svg class="hero-ghost" viewBox="0 0 220 200" role="img" aria-label="Drawing: the boobestie ghost waves and says hi.">
+        <ellipse cx="90" cy="193" rx="40" ry="5" fill="#161015" fill-opacity=".13"/>
+        <path d="M152 12h42a11 11 0 0 1 11 11v15a11 11 0 0 1-11 11h-27l-12 10v-10h-3a11 11 0 0 1-11-11V23a11 11 0 0 1 11-11z" fill="#fff" stroke="#161015" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="172" y="37" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="21" fill="#161015">hi</text>
+        <g transform="translate(30 36)" stroke="#161015" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M25 78C14 79 8 87 9 94C15 96 22 92 25 89Z" fill="#fff"/>
+          <path d="M94 82C102 72 108 60 110 48C117 46 119 54 116 61C112 71 105 81 97 90Z" fill="#fff"/>
+          <use href="#g-body" width="120" height="150" fill="#fff"/>
+          <use href="#g-face" width="120" height="150" stroke="none"/>
+        </g>
+      </svg>
+      <p class="lead">An anonymous way to make one new friend: 11 questions, one match at 11:11. No photos, no phone number, no real names.</p>
+      <a class="btn dark" href="#name">Get a ghost name</a>
+    </div>
+  </section>
+
+  <!-- ===== 01: your name ===== -->
+  <section class="chapter" id="name" aria-labelledby="name-h">
+    <div class="wrap split">
+      <div class="say">
+        <p class="label"><span>01</span>Your name</p>
+        <h2 class="h h2" id="name-h">A new name, made up on the <em>spot.</em></h2>
+        <p class="lead">Your ghost name is the only name anyone sees. Try a few until one feels like you.</p>
+      </div>
+      <div class="namecard" aria-live="polite">
+        <svg class="nc-ghost" viewBox="0 0 120 150" aria-hidden="true">
+          <use href="#g-arms" fill="#FFE48A" stroke="#161015" stroke-width="2.6" stroke-linejoin="round" class="nc-fill"/>
+          <use href="#g-body" fill="#FFE48A" stroke="#161015" stroke-width="2.6" stroke-linejoin="round" class="nc-fill"/>
+          <use href="#g-face"/>
+        </svg>
+        <p class="nc-name" id="ghostName">sleepy_mochi24</p>
+        <button class="btn line" type="button" id="another">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Try another
+        </button>
+        <p class="nc-note">Made on your phone. Nothing is saved or sent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02: your bestie ===== -->
+  <section class="chapter" id="bestie" aria-labelledby="bestie-h">
+    <div class="wrap split flip">
+      <div class="say">
+        <p class="label"><span>02</span>Eleven questions</p>
+        <h2 class="h h2" id="bestie-h">Answer 11 questions. Meet one person who <em>gets</em> you.</h2>
+        <p class="lead">Easy ones, from your comfort song to your midnight snack. No right answers, no essays, and never a feed of strangers.</p>
+      </div>
+      <figure class="scene-card">
+        <svg class="scene" viewBox="0 0 360 300" role="img" aria-label="Drawing: two ghosts sit side by side on a rooftop wall with two glasses of tea between them. One of them is flying a kite.">
+          <defs>
+            <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="fade" maskUnits="userSpaceOnUse" x="-20" y="0" width="400" height="300"><rect x="-20" y="0" width="400" height="300" fill="url(#fadeG)"/></mask>
+          </defs>
+          <path d="M36 70q7-7 14 0q7-7 14 0M78 44q5-5 10 0q5-5 10 0" fill="none" stroke="#161015" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M296 150C312 124 286 100 300 62" fill="none" stroke="#161015" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M300 92q-7 9 0 17t0 17" fill="none" stroke="#161015" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M300 106l-7-4v8zM300 106l7-4v8z" fill="#FFD84D" stroke="#161015" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M300 26L327 60L300 92L273 60Z" fill="#FF9DB5" stroke="#161015" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M300 26V92M273 60H327" fill="none" stroke="#161015" stroke-width="1.6"/>
+          <g mask="url(#fade)">
+            <path d="M-20 236H380V320H-20Z" fill="#EE9A78" stroke="#161015" stroke-width="2.4"/>
+            <path d="M-20 262H380M-20 288H380M30 236V262M120 236V262M210 236V262M300 236V262M75 262V288M165 262V288M255 262V288M345 262V288M30 288V314M120 288V314M210 288V314M300 288V314" fill="none" stroke="#C86B4B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-20 222H380V236H-20Z" fill="#FBF1E6" stroke="#161015" stroke-width="2.4" stroke-linejoin="round"/>
+          </g>
+          <g stroke="#161015" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 208C28 196 26 190 22 184M34 208C35 196 38 188 44 182M32 208V190" fill="none"/>
+            <path d="M24 200C16 198 13 192 14 188C21 188 25 193 26 198Z" fill="#8CC56A"/>
+            <path d="M40 198C47 195 50 190 49 186C42 186 39 191 38 196Z" fill="#8CC56A"/>
+            <circle cx="22" cy="181" r="6.5" fill="#FFB52E"/>
+            <circle cx="44" cy="180" r="6.5" fill="#FFB52E"/>
+            <circle cx="32" cy="186" r="7" fill="#FF9A1F"/>
+            <path d="M20 206H44L41 222H23Z" fill="#D9774F"/>
+          </g>
+          <g stroke="#161015" stroke-linejoin="round">
+            <path d="M175.5 205H187.5L185.6 222H177.4Z" fill="#fff" stroke-width="2"/>
+            <path d="M176.3 211.5H186.7L185.6 222H177.4Z" fill="#D98E48" stroke="none"/>
+            <path d="M175.5 205H187.5L185.6 222H177.4Z" fill="none" stroke-width="2"/>
+            <path d="M191.5 205H203.5L201.6 222H193.4Z" fill="#fff" stroke-width="2"/>
+            <path d="M192.3 211.5H202.7L201.6 222H193.4Z" fill="#D98E48" stroke="none"/>
+            <path d="M191.5 205H203.5L201.6 222H193.4Z" fill="none" stroke-width="2"/>
+            <path d="M181 198q-3-4 0-8t0-8M197 198q-3-4 0-8t0-8" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(58 94)">
+            <use href="#g-arms" width="120" height="150" fill="#fff" stroke="#161015" stroke-width="2.4" stroke-linejoin="round"/>
+            <use href="#g-body" width="120" height="150" fill="#fff" stroke="#161015" stroke-width="2.4" stroke-linejoin="round"/>
+            <use href="#g-face-r" width="120" height="150"/>
+          </g>
+          <g transform="translate(200 113) scale(.85)" stroke="#161015" stroke-width="2.8" stroke-linejoin="round">
+            <path d="M25 78C14 79 8 87 9 94C15 96 22 92 25 89Z" fill="#FFE48A"/>
+            <path d="M94 82C102 72 108 60 110 48C117 46 119 54 116 61C112 71 105 81 97 90Z" fill="#FFE48A"/>
+            <use href="#g-body" width="120" height="150" fill="#FFE48A"/>
+            <use href="#g-face-l" width="120" height="150" stroke="none"/>
+          </g>
+        </svg>
+        <figcaption class="q"><span class="q-n">4 / 11</span><span class="q-t">What song do you play when nobody’s listening?</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 03: matched at 11:11 ===== -->
+  <section class="chapter" id="clock" aria-labelledby="clock-h">
+    <div class="wrap">
+      <div class="say">
+        <p class="label"><span>03</span>At 11:11</p>
+        <h2 class="h h2" id="clock-h">Make a wish. Meet your bestie at <em>11:11.</em></h2>
+        <p class="lead">Pick 11:11 in the morning or at night. At your next 11:11, wherever you are in the world, you are matched with one bestie.</p>
+      </div>
+      <div class="clock">
+        <p class="big-time" aria-hidden="true">11:11</p>
+        <div class="seg" role="group" aria-label="Choose your 11:11">
+          <button type="button" class="on" data-h="11" aria-pressed="true">Morning</button>
+          <button type="button" data-h="23" aria-pressed="false">Night</button>
+        </div>
+        <p class="next" id="nextMatch" aria-live="polite">Your next 11:11 is soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04: private by design (ink) ===== -->
+  <section class="chapter ink" id="private" aria-labelledby="private-h">
+    <div class="wrap">
+      <p class="label"><span>04</span>Private by design</p>
+      <h2 class="sr" id="private-h">What you never share on boobestie</h2>
+      <ul class="struck" aria-label="Never asked for">
+        <li><s>Photos</s></li>
+        <li><s>Phone number</s></li>
+        <li><s>Real name</s></li>
+        <li><s>Contacts</s></li>
+      </ul>
+      <p class="h h1 just">Just your <em>words.</em></p>
+      <p class="lead">We never ask for the things that give you away, so there is nothing of you to leak, screenshot or pass around.</p>
+    </div>
+  </section>
+
+  <!-- ===== 05: the first hello ===== -->
+  <section class="chapter" id="hello" aria-labelledby="hello-h">
+    <div class="wrap split">
+      <div class="say">
+        <p class="label"><span>05</span>The first hello</p>
+        <h2 class="h h2" id="hello-h">It starts with <em>hi.</em> The rest is just talking.</h2>
+        <p class="lead">Songs, food, films, the thoughts you have at 2am. Two ghosts, one chat.</p>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone" role="img" aria-label="A phone showing a first chat between two ghosts, sleepy_mochi24 and misty_otter07.">
+          <div class="status"><span>11:11</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="chat-head">
+            <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#FFC6D3" stroke="#161015" stroke-width="6" stroke-linejoin="round"/><use href="#g-face"/></svg>
+            <div><b>misty_otter07</b><span>your bestie</span></div>
+          </div>
+          <div class="msgs">
+            <p class="sys">You are matched. Say hi.</p>
+            <p class="them">hi!! ok first question</p>
+            <p class="them">is cereal a soup</p>
+            <p class="me">at 2am? absolutely</p>
+            <p class="them">finally, someone with sense</p>
+            <p class="me">a ghost with sense, technically</p>
+          </div>
+          <div class="composer"><span>Say something</span><i aria-hidden="true"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== closing: the ghost peeks over the footer ===== -->
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 class="h h1" id="close-h">Be a ghost.<br>Make a <em>bestie.</em></h2>
+      <p class="lead">boobestie is coming soon, for anyone 18 or older, anywhere.</p>
+      <a class="btn dark" href="#name">Get a ghost name</a>
+    </div>
+    <svg class="peek" viewBox="0 0 120 70" aria-hidden="true">
+      <g stroke="#161015" stroke-width="2.4" stroke-linejoin="round">
+        <use href="#g-body" width="120" height="150" fill="#fff"/>
+        <use href="#g-face-up" width="120" height="150" stroke="none"/>
+      </g>
+    </svg>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="boobestie home">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><use href="#g-face"/></svg>
+      boobestie
+    </a>
+    <p>Anonymous friends, anywhere.</p>
+    <p class="copy">© 2026 boobestie</p>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=7" defer></script>
+</body>
+</html>
