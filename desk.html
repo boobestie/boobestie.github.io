@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#CDEDD6">
+<title>Desk · boobestie</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/desk.css?v=2">
+</head>
+<body class="app desk">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="g-body" viewBox="0 0 120 150">
+    <path d="M20 126C19 96 16 66 24 44C32 20 47 10 60 10C73 10 88 20 96 44C104 66 101 96 100 126Q90 141 80 126Q70 141 60 126Q50 141 40 126Q30 141 20 126Z"/>
+  </symbol>
+  <symbol id="g-face" viewBox="0 0 120 150">
+    <ellipse cx="48" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="72" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <path d="M55.5 70.5q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="7" stroke-linejoin="round"/><use href="#g-face"/></svg>
+      desk
+    </a>
+    <button class="btn line sm" type="button" data-logout hidden>Log out</button>
+  </div>
+</header>
+
+<main id="main">
+  <section data-view="loading"><p class="lead" data-loading-msg>One moment…</p></section>
+
+  <section data-view="login" hidden>
+    <h1 class="h h2">Desk</h1>
+    <form class="card" data-loginform>
+      <input type="text" name="username" autocomplete="username" value="boobestie ghost" class="sr" tabindex="-1" aria-hidden="true">
+      <label class="field"><span>Your key</span>
+        <input id="login-key" type="password" name="password" autocomplete="current-password" spellcheck="false" required>
+      </label>
+      <p class="err" data-login-err role="alert" hidden></p>
+      <button class="btn dark" type="submit">Log in</button>
+    </form>
+  </section>
+
+  <section data-view="nope" hidden>
+    <h1 class="h h2">Nothing <em>here.</em></h1>
+    <p class="lead"><a href="ghost.html">Go to boobestie</a></p>
+  </section>
+
+  <section data-view="desk" hidden>
+    <nav class="tabs" aria-label="Desk sections">
+      <button type="button" data-tab="waiting" aria-pressed="true">Waiting <span data-n-waiting></span></button>
+      <button type="button" data-tab="matches" aria-pressed="false">Matches</button>
+      <button type="button" data-tab="reports" aria-pressed="false">Reports <span data-n-reports></span></button>
+      <button class="link" type="button" data-refresh>Refresh</button>
+    </nav>
+
+    <div data-tabpane="waiting">
+      <div class="pair" data-pair hidden>
+        <div class="pair-head">
+          <b data-pair-title></b>
+          <span class="score" data-pair-score></span>
+        </div>
+        <table class="compare"><tbody data-compare></tbody></table>
+        <p class="err" data-pair-err role="alert" hidden></p>
+        <div class="pair-actions">
+          <button class="btn dark sm" type="button" data-match>Match them</button>
+          <button class="btn line sm" type="button" data-clear>Clear</button>
+        </div>
+      </div>
+      <p class="hint" data-hint>Tap a ghost, then a second one to compare them.</p>
+      <div data-groups></div>
+    </div>
+
+    <div data-tabpane="matches" hidden>
+      <ul class="rows" data-matches></ul>
+    </div>
+
+    <div data-tabpane="reports" hidden>
+      <ul class="rows" data-reports></ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet wide" data-chat-sheet>
+  <h2 class="h" data-chat-title>Chat</h2>
+  <div class="thread mini" data-chat-thread></div>
+  <button class="link" type="button" data-close>Close</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=1"></script>
+<script src="assets/sb.js?v=1"></script>
+<script src="assets/questions.js?v=1"></script>
+<script src="assets/desk.js?v=2"></script>
+</body>
+</html>

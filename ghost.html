@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#CDEDD6">
+<title>Be a ghost · boobestie</title>
+<meta name="description" content="Make your anonymous ghost, answer 11 questions, and at your next 11:11 you are matched with one bestie.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=2">
+</head>
+<body class="app">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="g-body" viewBox="0 0 120 150">
+    <path d="M20 126C19 96 16 66 24 44C32 20 47 10 60 10C73 10 88 20 96 44C104 66 101 96 100 126Q90 141 80 126Q70 141 60 126Q50 141 40 126Q30 141 20 126Z"/>
+  </symbol>
+  <symbol id="g-arms" viewBox="0 0 120 150">
+    <path d="M25 78C14 79 8 87 9 94C15 96 22 92 25 89Z"/>
+    <path d="M95 78C106 79 112 87 111 94C105 96 98 92 95 89Z"/>
+  </symbol>
+  <symbol id="g-face" viewBox="0 0 120 150">
+    <ellipse cx="38" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="82" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="48" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <ellipse cx="72" cy="60" rx="4.2" ry="5.8" fill="#161015"/>
+    <circle cx="49.6" cy="57.8" r="1.5" fill="#fff"/>
+    <circle cx="73.6" cy="57.8" r="1.5" fill="#fff"/>
+    <path d="M55.5 70.5q4.5 4.4 9 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-face-sleep" viewBox="0 0 120 150">
+    <ellipse cx="38" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <ellipse cx="82" cy="74" rx="6.5" ry="3.6" fill="#FF8F8F" fill-opacity=".5"/>
+    <path d="M43 61q5 4 10 0M67 61q5 4 10 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M56 71q4 3 8 0" fill="none" stroke="#161015" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="boobestie home">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="7" stroke-linejoin="round"/><use href="#g-face"/></svg>
+      boobestie
+    </a>
+    <button class="btn line sm" type="button" data-menu hidden>Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- loading -->
+  <section class="screen center" data-screen="loading">
+    <svg class="ghost-mid" viewBox="0 0 120 150" aria-hidden="true"><use href="#g-arms" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-face-sleep"/></svg>
+    <p class="lead" data-loading-msg role="status">One moment…</p>
+  </section>
+
+  <!-- start -->
+  <section class="screen center" data-screen="start" hidden>
+    <svg class="ghost-mid" viewBox="0 0 120 150" aria-hidden="true"><use href="#g-arms" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-face"/></svg>
+    <h1 class="h h2">Be a <em>ghost.</em></h1>
+    <p class="lead">No email, no phone number, no photos. You get a secret key instead. It's the only way back in, so keep it somewhere safe.</p>
+    <div class="actions">
+      <button class="btn dark" type="button" data-go="create">Make my ghost</button>
+      <button class="btn line" type="button" data-go="login">I have a key</button>
+    </div>
+  </section>
+
+  <!-- key -->
+  <section class="screen" data-screen="key" hidden>
+    <p class="label"><span>1 / 3</span>Your key</p>
+    <h1 class="h h2">This is your <em>key.</em></h1>
+    <p class="lead">It's your only login. Nobody can send it to you again or reset it, so save it in your password manager or write it down.</p>
+    <form class="card" data-keyform>
+      <p class="key" data-key-words aria-label="Your secret key"></p>
+      <input class="sr" type="text" name="username" autocomplete="username" value="boobestie ghost" tabindex="-1" aria-hidden="true">
+      <input class="sr" type="password" name="password" autocomplete="new-password" data-key-input tabindex="-1" aria-hidden="true">
+      <button class="btn line sm" type="button" data-copy>Copy key</button>
+      <label class="check"><input type="checkbox" data-saved> I saved my key somewhere safe</label>
+      <p class="err" data-key-err role="alert" hidden></p>
+      <button class="btn dark" type="submit">Next</button>
+    </form>
+  </section>
+
+  <!-- log in -->
+  <section class="screen" data-screen="login" hidden>
+    <h1 class="h h2">Welcome <em>back.</em></h1>
+    <p class="lead">Type or paste your 24-character key.</p>
+    <form class="card" data-loginform>
+      <input type="text" name="username" autocomplete="username" value="boobestie ghost" class="sr" tabindex="-1" aria-hidden="true">
+      <label class="field"><span>Your key</span>
+        <input id="login-key" type="password" name="password" autocomplete="current-password" spellcheck="false" autocapitalize="characters" placeholder="ABCD-EFGH-…" required>
+      </label>
+      <p class="err" data-login-err role="alert" hidden></p>
+      <button class="btn dark" type="submit">Log in</button>
+      <button class="link" type="button" data-go="start">Back</button>
+    </form>
+  </section>
+
+  <!-- ghost name -->
+  <section class="screen" data-screen="name" hidden>
+    <p class="label"><span>2 / 3</span>Your name</p>
+    <h1 class="h h2">Your ghost <em>name.</em></h1>
+    <p class="lead" data-name-lead>The only name your bestie will ever see.</p>
+    <form class="card" data-ageform>
+      <label class="check"><input type="checkbox" data-adult> I'm 18 or older</label>
+      <p class="err" data-age-err role="alert" hidden></p>
+      <button class="btn dark" type="submit">Make my ghost name</button>
+    </form>
+    <div class="namecard" data-namecard hidden>
+      <svg class="nc-ghost" viewBox="0 0 120 150" aria-hidden="true">
+        <use href="#g-arms" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round" class="nc-fill"/>
+        <use href="#g-body" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round" class="nc-fill"/>
+        <use href="#g-face"/>
+      </svg>
+      <p class="nc-name" data-name aria-live="polite"></p>
+      <button class="btn line" type="button" data-reroll>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Try another
+      </button>
+      <fieldset class="swatches">
+        <legend>Your colour</legend>
+        <div data-swatches></div>
+      </fieldset>
+      <p class="err" data-name-err role="alert" hidden></p>
+      <button class="btn dark" type="button" data-name-next>Next: 11 questions</button>
+    </div>
+  </section>
+
+  <!-- the 11 questions -->
+  <section class="screen" data-screen="questions" hidden>
+    <p class="label"><span>3 / 3</span>Eleven questions</p>
+    <div class="quiz" data-quiz>
+      <div class="quiz-top">
+        <button class="link" type="button" data-back>← Back</button>
+        <span class="quiz-count" data-count></span>
+      </div>
+      <div class="quiz-bar" aria-hidden="true"><i data-bar></i></div>
+      <div class="quiz-body" data-quiz-body></div>
+    </div>
+    <p class="err" data-wish-err role="alert" hidden></p>
+  </section>
+
+  <!-- waiting for 11:11 -->
+  <section class="screen center" data-screen="waiting" hidden>
+    <p class="label solo">Waiting for your 11:11</p>
+    <h1 class="big-time wait-time" data-w-time aria-describedby="w-next">11:11</h1>
+    <p class="w-when" data-w-when></p>
+    <p class="next" id="w-next" data-w-next></p>
+    <p class="lead" data-w-msg>At your 11:11, you are matched with one bestie. Come back then: your key logs you in on any device.</p>
+    <div class="actions">
+      <button class="btn line" type="button" data-redo>Change my answers</button>
+    </div>
+  </section>
+
+  <!-- the chat -->
+  <section class="screen chat" data-screen="chat" hidden>
+    <div class="chat-top">
+      <svg class="chat-ghost" viewBox="0 0 120 150" aria-hidden="true"><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="5" stroke-linejoin="round" data-c-fill/><use href="#g-face"/></svg>
+      <div class="chat-who"><h1 data-c-name></h1><p data-c-sub></p></div>
+      <button class="btn line sm" type="button" data-leave>Leave</button>
+    </div>
+    <div class="thread" data-thread aria-live="polite"></div>
+    <p class="notice" data-notice hidden></p>
+    <form class="compose" data-compose>
+      <label class="sr" for="msg">Message</label>
+      <input id="msg" type="text" maxlength="1000" autocomplete="off" placeholder="Say hi" enterkeyhint="send">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+
+  <!-- chat ended -->
+  <section class="screen center" data-screen="ended" hidden>
+    <svg class="ghost-mid" viewBox="0 0 120 150" aria-hidden="true"><use href="#g-arms" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-body" fill="#fff" stroke="#161015" stroke-width="2.6" stroke-linejoin="round"/><use href="#g-face-sleep"/></svg>
+    <h1 class="h h2" data-e-title>This chat has <em>ended.</em></h1>
+    <p class="lead" data-e-msg>You're back in line. At your next 11:11, you are matched with a new bestie.</p>
+    <div class="actions"><button class="btn dark" type="button" data-e-ok>OK</button></div>
+  </section>
+
+</main>
+
+<!-- menu -->
+<dialog class="sheet" data-menu-sheet>
+  <h2 class="h">Menu</h2>
+  <p class="sheet-name" data-menu-name></p>
+  <button class="btn line" type="button" data-logout>Log out</button>
+  <button class="btn line danger" type="button" data-delete>Delete my ghost</button>
+  <button class="link" type="button" data-close>Close</button>
+</dialog>
+
+<!-- leave the chat -->
+<dialog class="sheet" data-leave-sheet>
+  <h2 class="h">Leave this chat?</h2>
+  <p>It ends for both of you, and you both go back in line for a new bestie. This can't be undone.</p>
+  <label class="check"><input type="checkbox" data-report> Something felt wrong. Report it.</label>
+  <label class="field" data-reason-wrap hidden><span>What happened? (optional)</span>
+    <textarea data-reason maxlength="500" rows="3"></textarea>
+  </label>
+  <button class="btn dark" type="button" data-leave-yes>Leave chat</button>
+  <button class="link" type="button" data-close>Stay</button>
+</dialog>
+
+<!-- delete -->
+<dialog class="sheet" data-delete-sheet>
+  <h2 class="h">Delete your ghost?</h2>
+  <p>Your name, answers and chats are deleted for good, and your key stops working. This can't be undone.</p>
+  <button class="btn dark danger-fill" type="button" data-delete-yes>Delete for good</button>
+  <button class="link" type="button" data-close>Keep my ghost</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=1"></script>
+<script src="assets/sb.js?v=1"></script>
+<script src="assets/questions.js?v=1"></script>
+<script src="assets/ghost.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* boobestie app screens (ghost.html, desk.html). Builds on site.css: same field, ink, type and pills. */
+
+[hidden] { display: none !important; }
+.app main { max-width: 560px; margin: 0 auto; padding: 18px var(--pad) calc(56px + env(safe-area-inset-bottom)); }
+.app .nav { background: var(--field); }
+.app .nav .wrap { max-width: 560px; }
+.screen.center { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 4vh; }
+.screen .lead { margin-top: 16px; }
+.screen.center .lead { margin-left: auto; margin-right: auto; max-width: 24em; }
+.screen > .h2 { margin-top: 2px; }
+.screen h1:focus { outline: none; }
+.ghost-mid { width: 112px; height: 140px; margin: 8px 0 26px; }
+.actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 340px; margin-top: 30px; }
+.label.solo { justify-content: center; margin-bottom: 4px; }
+.label.solo::after { display: none; }
+
+/* ---------- cards, fields ---------- */
+.card { background: #fff; border-radius: 28px; padding: 24px 22px 22px; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.card .btn.dark { width: 100%; }
+.card .btn.line.sm { align-self: flex-start; }
+.key { margin: 0; font: 500 clamp(21px, 6.4vw, 27px)/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; padding: 18px; background: var(--paper); border-radius: 16px; text-align: center; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--ink); }
+.field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+.field input, .field textarea { font: 500 17px GSF, sans-serif; color: var(--ink); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; padding: 14px 16px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+#login-key { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em; }
+.err { margin: 0; color: #A3122B; font-size: 15px; line-height: 1.4; }
+.link { background: none; border: 0; padding: 6px 2px; font: 500 15px GSF, sans-serif; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: center; }
+
+/* ---------- name ---------- */
+.screen .namecard { margin-top: 28px; }
+.swatches { border: 0; margin: 22px 0 6px; padding: 0; }
+.swatches legend { font-size: 13px; color: var(--muted); margin: 0 auto 10px; }
+.swatches div { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--c); cursor: pointer; padding: 0; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+.namecard .btn.dark { margin-top: 16px; width: 100%; max-width: 340px; }
+
+/* ---------- questions ---------- */
+.quiz { background: #fff; border-radius: 28px; padding: 18px 20px 24px; margin-top: 6px; }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.quiz-top .link { align-self: auto; text-decoration: none; padding-left: 0; }
+.quiz-count { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.quiz-bar { height: 3px; background: var(--rule); border-radius: 3px; margin: 10px 0 26px; overflow: hidden; }
+.quiz-bar i { display: block; height: 100%; background: var(--ink); transition: width .35s var(--ease); }
+.q-big { margin: 0 0 24px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-variation-settings: "opsz" 72; font-size: clamp(30px, 8vw, 40px); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.q-big:focus { outline: none; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: left; min-height: 54px; padding: 14px 20px; border-radius: 18px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); font: 500 17px/1.3 GSF, sans-serif; cursor: pointer; transition: border-color .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+.opt:hover { border-color: var(--ink); }
+.opt.picked { border-color: var(--ink); background: var(--field); }
+.opt:active { transform: scale(.99); }
+.clock-opts .opt { display: flex; flex-direction: column; gap: 2px; padding: 18px 22px; }
+.clock-opts b { font-family: Fraunces, Georgia, serif; font-weight: 400; font-variation-settings: "opsz" 144; font-size: 44px; line-height: 1; letter-spacing: -0.045em; }
+.clock-opts span { font-size: 14px; color: var(--muted); }
+.q-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.range input { width: 100%; accent-color: var(--ink); height: 32px; }
+.range-ends { display: flex; justify-content: space-between; font-size: 15px; color: var(--graphite); margin: 4px 0 26px; }
+.range .btn { width: 100%; }
+
+/* ---------- waiting ---------- */
+.wait-time { margin-top: 18px; font-size: clamp(120px, 40vw, 220px); }
+.wait-time:focus { outline: none; }
+.w-when { margin: 14px 0 0; font-size: 16px; font-weight: 500; }
+
+/* ---------- chat ---------- */
+body.in-chat { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.in-chat main { flex: 1; min-height: 0; width: 100%; padding-bottom: 0; display: flex; flex-direction: column; }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper); border-radius: 28px 28px 0 0; margin: 0 calc(var(--pad) * -0.4); }
+.chat-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px 12px 18px; border-bottom: 1px solid var(--rule); }
+.chat-ghost { width: 32px; height: 40px; flex: none; }
+.chat-who { flex: 1; min-width: 0; }
+.chat-who h1 { margin: 0; font: 600 17px/1.2 GSF, sans-serif; overflow-wrap: anywhere; }
+.chat-who h1:focus { outline: none; }
+.chat-who p { margin: 0; font-size: 13px; color: var(--muted); }
+.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 18px 14px; font-size: 16px; line-height: 1.4; overscroll-behavior: contain; }
+.intro { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 12px; text-align: center; }
+.sys { margin: 0; font-size: 13px; color: var(--muted); padding: 5px 14px; background: rgba(22,16,21,.06); border-radius: 14px; max-width: 92%; }
+.common-h { margin: 14px 0 0; font-size: 13px; font-weight: 600; }
+.common { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--graphite); }
+.msg { margin: 0; max-width: 80%; padding: 9px 14px; border-radius: 20px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.them { align-self: flex-start; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); border-bottom-left-radius: 6px; }
+.msg.me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
+.msg.hid { font-style: italic; opacity: .7; }
+.notice { margin: 0; padding: 8px 18px; font-size: 13px; color: var(--muted); text-align: center; }
+.compose { display: flex; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+.compose input { flex: 1; min-width: 0; height: 46px; border-radius: 24px; border: 1.5px solid var(--rule); background: #fff; padding: 0 18px; font: 400 16px GSF, sans-serif; color: var(--ink); }
+.compose input:focus { outline: none; border-color: var(--ink); }
+.compose button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); cursor: pointer; display: grid; place-items: center; flex: none; }
+.compose button svg { width: 20px; height: 20px; }
+
+/* ---------- sheets ---------- */
+.sheet { border: 0; border-radius: 28px; padding: 26px 22px 18px; width: min(420px, calc(100vw - 28px)); background: #fff; color: var(--ink); }
+.sheet::backdrop { background: rgba(22,16,21,.45); }
+.sheet[open] { display: flex; flex-direction: column; gap: 14px; }
+.sheet .h { font-size: 32px; line-height: 1.05; }
+.sheet p { margin: 0; color: var(--graphite); line-height: 1.45; }
+.sheet .btn { width: 100%; }
+.btn.danger { color: #A3122B; box-shadow: inset 0 0 0 1.5px #A3122B; }
+.btn.danger-fill { background: #A3122B; }
+.sheet-name { font-weight: 500; }
+
+@media (min-width: 700px) {
+  .app main { padding-top: 34px; }
+  body.in-chat main { padding-bottom: 24px; }
+  .chat { border-radius: 28px; margin: 0; }
+}
