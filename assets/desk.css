@@ -1,12 +1,15 @@
+.desk { --muted: #4F5B6D; --rule: #BAC4D3; --paper: #F0F5FB; --field: #F6EFD6; --wall: #DCE2EC; --on: var(--ink); font-size: 17px; }
+.desk main { padding: 18px var(--pad) 60px; margin: 0 auto; }
+.desk h1 { font-size: 46px; }
 /* desk.html: the matching desk. Wider than the ghost screens. */
 .desk main, .desk .nav .wrap { max-width: 980px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 22px; }
-.tabs button[data-tab] { height: 40px; padding: 0 16px; border-radius: 40px; border: 0; box-shadow: inset 0 0 0 1.5px var(--ink); background: transparent; font: 500 15px GSF, sans-serif; color: var(--ink); cursor: pointer; }
+.tabs button[data-tab] { height: 40px; padding: 0 16px; border-radius: 40px; border: 0; box-shadow: inset 0 0 0 1.5px var(--ink); background: transparent; font: 500 15px var(--sans); color: var(--ink); cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .tabs .link { margin-left: auto; }
 .hint { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .group { margin: 0 0 26px; }
-.group h2 { margin: 0 0 10px; font: 600 15px GSF, sans-serif; }
+.group h2 { margin: 0 0 10px; font: 600 15px var(--sans); }
 .group h2 span { font-weight: 400; color: var(--muted); }
 .ghosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .gh { background: #fff; border-radius: 18px; padding: 12px 14px; border: 1.5px solid transparent; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; display: flex; gap: 10px; align-items: flex-start; }

@@ -11,6 +11,9 @@
   let me = null, wish = null, match = null;
   let chatSub = null, waitTimer = 0, revealTimer = 0, pollTimer = 0;
 
+  // tells scenes.js what just happened, so the drawings can react; nothing here depends on it
+  const tell = (type, detail = {}) => document.dispatchEvent(new CustomEvent(`boo:${type}`, { detail }));
+
   /* ---------- screens ---------- */
   const menuBtn = $("[data-menu]");
   function show(name) {
@@ -22,6 +25,7 @@
     const h = $(`[data-screen="${name}"] h1`);
     if (h && name !== "loading") { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     scrollTo(0, 0);
+    tell("screen", { name, me, match });
     if (name === "name") renderName();
     if (name === "questions") startQuiz();
     if (name === "waiting") startWaiting();
@@ -133,6 +137,7 @@
       me = await SB.rpc("create_ghost", { p_colour: pre, p_adult: true });
       menuBtn.hidden = false;
       renderName();
+      tell("me", { me });
       $("[data-reroll]").focus();
     } catch (err) { errOut("[data-age-err]", friendly(err)); }
     finally { btn.disabled = false; }
@@ -146,13 +151,15 @@
       const [p] = await Promise.all([SB.rpc("reroll_name"), new Promise((r) => setTimeout(r, 180))]);
       me = p;
       name.textContent = me.ghost_name;
+      tell("name", { me });
     } catch (err) { errOut("[data-name-err]", friendly(err)); }
     finally { name.classList.remove("swap"); btn.disabled = false; }
   });
   async function pickColour(hex) {
     paint(hex);
+    tell("colour", { colour: hex });
     try { me = await SB.rpc("set_colour", { p_colour: hex }); }
-    catch (err) { paint(me.colour); errOut("[data-name-err]", friendly(err)); }
+    catch (err) { paint(me.colour); tell("colour", { colour: me.colour }); errOut("[data-name-err]", friendly(err)); }
   }
   $("[data-name-next]").addEventListener("click", () => show(wish?.status === "waiting" ? "waiting" : "questions"));
 
@@ -180,6 +187,7 @@
     count.textContent = `${step + 1} / 11`;
     bar.style.width = `${(step / 11) * 100}%`;
     back.hidden = step === 0;
+    tell("step", { step });
     quizBody.replaceChildren();
     const h = el("h2", "q-big", q.q);
     h.tabIndex = -1;
@@ -245,6 +253,7 @@
     wMsg.textContent = note || WAIT_MSG;
     $("[data-redo]").hidden = wish.status !== "waiting";
     const at = new Date(wish.slot).getTime();
+    tell("waiting", { pick: wish.pick });
     const day = new Date(at).toLocaleDateString(undefined, { weekday: "long" });
     const today = new Date().toDateString() === new Date(at).toDateString();
     wWhen.textContent = `${wish.pick === "am" ? "Morning" : "Night"} · ${today ? "today" : day}`;
@@ -280,6 +289,7 @@
     b.dataset.id = m.id;
     b.title = timeFmt.format(new Date(m.created_at));
     thread.append(b);
+    tell("message", { mine: m.sender === me.id });
     thread.scrollTop = thread.scrollHeight;
   }
   async function openChat() {
@@ -318,7 +328,7 @@
       const m = (await SB.rpc("my_match"))?.[0];
       if (!m || m.id !== match?.id) return;
       if (m.status === "ended") return ended(false);
-      if (m.partner_here && !match.partner_here) { match = m; $("[data-c-sub]").textContent = "Your bestie · anonymous"; }
+      if (m.partner_here && !match.partner_here) { match = m; tell("arrived"); $("[data-c-sub]").textContent = "Your bestie · anonymous"; }
     } catch { /* try again next time */ }
   }
   function stopChat() {
