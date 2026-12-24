@@ -3,7 +3,7 @@
    boo.face("laugh"), boo.colour("#FFC6D3"), boo.wave(), boo.hop(), boo.push(vx, vy), boo.look(x, y) */
 (() => {
   const CLOTH = { "#BDE8D0": "#C3DACC", "#FFE48A": "#F2DF9F", "#BFE0F5": "#BDD4EC", "#FFC6D3": "#E9CCCE", "#FFD0A8": "#E9CFB4" };
-  const NS = "http://www.w3.org/2000/svg", K = "#101A2E", W = "#FBFCFF";
+  const NS = "http://www.w3.org/2000/svg", K = "#0D1738", W = "#FFFFFF";
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
   const n1 = (v) => Math.round(v * 10) / 10;
@@ -49,14 +49,14 @@
   };
   const FACES = { happy: ["open", "smile"], shy: ["open", "small"], calm: ["shut", "small"], sleep: ["shut", "oh"], laugh: ["squint", "laugh"], glad: ["squint", "smile"], oh: ["wide", "oh"], flat: ["open", "flat"], sad: ["open", "sad"] };
   const HATS = {
-    cap: (g) => { const y = "#CDB27C", b = "#97A4B7"; shape(g, "M20 20C28 2 48 -8 66 -4C88 0 104 18 108 40C98 30 88 26 82 24C80 18 76 14 74 14C56 6 36 8 20 20Z", b, 2.4);
+    cap: (g) => { const y = "#3E57B0", b = "#7F9BE3"; shape(g, "M20 20C28 2 48 -8 66 -4C88 0 104 18 108 40C98 30 88 26 82 24C80 18 76 14 74 14C56 6 36 8 20 20Z", b, 2.4);
       ["M44 -1C46 4 46 8 45 12", "M62 -4C66 2 67 8 66 12", "M80 3C81 10 80 17 78 20", "M95 16C93 22 91 25 89 27"].forEach((d) => line(g, d, 3.4, { c: W, taper: .2 }));
       shape(g, "M16 24C32 6 66 4 84 22C86 28 84 31 80 30C62 16 36 18 22 31C16 32 14 28 16 24Z", y, 2.2); ["M108 40L104 52", "M108 40L110 54", "M108 40L116 51"].forEach((d) => line(g, d, 2.6, { c: y })); },
   };
   const HOLD = {
-    candle: (g) => { const c = el("g", { transform: "translate(92 34)" }, g); shape(c, "M0 6H11V33H0Z", W, 2.4); const f = el("g", { class: "boo-flame" }, c); el("path", { d: "M5.5 -15C13 -6 11 4 5.5 4C0 4 -2 -6 5.5 -15Z", fill: "#C98A6B" }, f); el("path", { d: "M5.5 -7C9 -2 8 2 5.5 2C3 2 2 -2 5.5 -7Z", fill: "#F5DB8B" }, f); },
+    candle: (g) => { const c = el("g", { transform: "translate(92 34)" }, g); shape(c, "M0 6H11V33H0Z", W, 2.4); const f = el("g", { class: "boo-flame" }, c); el("path", { d: "M5.5 -15C13 -6 11 4 5.5 4C0 4 -2 -6 5.5 -15Z", fill: "#C98A6B" }, f); el("path", { d: "M5.5 -7C9 -2 8 2 5.5 2C3 2 2 -2 5.5 -7Z", fill: "#FFC83D" }, f); },
     cup: (g) => { const c = el("g", { transform: "translate(47 82)" }, g); shape(c, "M0 0H19C19 11 15 16 9.5 16C4 16 0 11 0 0Z", W, 2.2); line(c, "M19 3C26 2 26 11 17 11", 2.2); },
-    key: (g) => { const c = el("g", { transform: "translate(92 60) rotate(-24)" }, g), y = "#CDB27C"; shape(c, "M4 -16H10V34H4Z", y, 2); shape(c, "M10 20H20V25H16V29H20V34H10Z", y, 2); shape(c, "M7 -44C19 -44 22 -32 20 -18C16 -14 13 -18 7 -14C1 -18 -2 -14 -6 -18C-8 -32 -5 -44 7 -44Z", y, 2.4); el("path", { d: oval(3, -31, 1.7, 2.4) + oval(11, -31, 1.7, 2.4), fill: K }, c); },
+    key: (g) => { const c = el("g", { transform: "translate(92 60) rotate(-24)" }, g), y = "#3E57B0"; shape(c, "M4 -16H10V34H4Z", y, 2); shape(c, "M10 20H20V25H16V29H20V34H10Z", y, 2); shape(c, "M7 -44C19 -44 22 -32 20 -18C16 -14 13 -18 7 -14C1 -18 -2 -14 -6 -18C-8 -32 -5 -44 7 -44Z", y, 2.4); el("path", { d: oval(3, -31, 1.7, 2.4) + oval(11, -31, 1.7, 2.4), fill: K }, c); },
   };
 
   /* ---------- spring ---------- */
@@ -76,7 +76,7 @@
       this.host = host; host.boo = this; host.classList.add("boo");
       const svg = (this.svg = el("svg", { viewBox: "-10 -24 144 168", "aria-hidden": "true", focusable: "false" }, host));
       this.root = el("g", { transform: o.flip ? "translate(100 0) scale(-1 1)" : "" }, svg);
-      this.fillP = el("path", {}, this.root); this.shadeP = el("path", { fill: "#263954", "fill-opacity": ".16" }, this.root); this.lineP = el("path", { fill: K }, this.root);
+      this.fillP = el("path", {}, this.root); this.shadeP = el("path", { fill: "#223A80", "fill-opacity": ".16" }, this.root); this.lineP = el("path", { fill: K }, this.root);
       this.foldP = el("path", { fill: K, opacity: ".8" }, this.root);
       this.head = el("g", {}, this.root); this.faceG = el("g", {}, this.head); this.hatG = el("g", {}, this.head);
       this.arms = { l: el("g", {}, this.root), r: el("g", {}, this.root) }; this.holdG = el("g", {}, this.root); this.root.insertBefore(this.holdG, this.arms.l);
@@ -84,7 +84,7 @@
       this.phase = 0; this.colour(o.colour || W); this.face(o.face || "happy"); this.pose(o.arms || "down");
       if (o.hat) this.hat(o.hat); if (o.hold) this.hold(o.hold);
       if (o.look) { this.s.lx.x = this.s.lx.to = o.look[0]; this.s.ly.x = this.s.ly.to = o.look[1]; }
-      this.draw(); if (seen) seen.observe(host);
+      this.lineP.style.display = "none"; this.draw(); if (seen) seen.observe(host);
       if (!calm) { const blink = () => { this.timer = setTimeout(() => { if (this.on) this.blink(); blink(); }, 2600 + Math.random() * 4200); }; blink(); }
     }
     settle() { for (const k in this.s) { this.s[k].x = this.s[k].to; this.s[k].v = 0; } this.draw(); }

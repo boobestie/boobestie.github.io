@@ -1,0 +1,33 @@
+/* ---- shared by every style: our lettering, and buttons cut like the hem of a sheet ---- */
+@font-face { font-family: Boobestie; src: url(fonts/boobestie.woff2) format("woff2"); font-display: block; } @font-face { font-family: BoobestieBold; src: url(fonts/boobestie-cut.woff2) format("woff2"); font-display: swap; }
+:root { --serif: Boobestie, Alegreya, sans-serif; --hem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'%3E%3Cpath d='M0 0H26V1C22 1 20 9 13 9S4 1 0 1Z'/%3E%3C/svg%3E"); --on-btn: var(--ink); }
+h1, h2, .h, .logo, .ghost-name, .ask .q, .q-big, .things button, .nc-name { letter-spacing: .005em; }
+.logo { font-size: 27px; gap: 8px; } .logo svg { width: 22px; height: 28px; }
+.btn, .talk li, .msg, .card, .sheet, .pick, .opt { border: 0; border-radius: 0; }
+.btn, .talk li, .msg, .msg.me { position: relative; isolation: isolate; background: none !important; }
+.btn::before, .talk li::before, .msg::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -7px; background: var(--b, var(--white)); -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8.5px) no-repeat, var(--hem) 0 100% / 26px 9px round no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8.5px) no-repeat, var(--hem) 0 100% / 26px 9px round no-repeat; transition: background .2s; }
+.btn { font: 400 25px/1 BoobestieBold, sans-serif; padding: 13px 24px 11px; color: var(--on-btn); } .btn.sm { font-size: 21px; padding: 9px 18px 7px; min-height: 44px; } .btn .ic { width: 19px; height: 19px; }
+.btn.lamp { --b: var(--lamp); color: var(--on-lamp, var(--ink)); } .btn.dark { --b: var(--deep, var(--ink)); color: var(--on-deep, var(--white)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .btn:hover::before { animation: hem .5s linear infinite; } @keyframes hem { to { -webkit-mask-position: 0 0, 26px 100%; mask-position: 0 0, 26px 100%; } } }
+.pick { overflow: visible; background: none; gap: 22px; } .pick button { font: 400 30px/1 var(--serif); padding: 6px 0; color: inherit; opacity: .55; border-bottom: 4px solid transparent; } .pick button[aria-pressed="true"] { background: none; color: inherit; opacity: 1; border-color: currentColor; }
+.talk li, .msg { padding: 8px 15px 7px; color: var(--ink); } .talk .b { --b: var(--lamp); } .msg.me { --b: var(--deep, var(--ink)); color: var(--on-deep, var(--white)); } .talk { gap: 12px; } .thread { gap: 13px; }
+.card, .sheet { background: var(--white); } .opt { background: var(--white); color: var(--ink); } .things button > span:last-child { border-top-width: 5px; outline: 0; }
+/* app */
+.nc-name { font-size: min(46px, 9.2vw); line-height: 1; } .screen h1 { line-height: .98; } .wait-time { letter-spacing: 0; line-height: .95; margin-left: 0; } .q-big { line-height: .98; }
+.opt { font-size: 19px; padding: 12px 15px; } .chat-box { border-color: transparent; } .chat-top, .compose { border-width: 0; } .compose input, .field input, .field textarea { border-radius: 0; border: 0; box-shadow: inset 0 -3px 0 var(--ink); background: #EDF1FC; } .compose button { border-radius: 0; } .common li { border-radius: 0; background: #E3EAFC; } .key { border-radius: 0; background: #EDF1FC; } .check input { border-radius: 0; } .screen .chat-who h1 { font: 400 27px/1 BoobestieBold, sans-serif; }
+.card { padding-bottom: 26px; } .card .btn, .sheet .btn { --b: #E3EAFC; } .card .btn.dark, .sheet .btn.dark { --b: var(--deep, var(--ink)); } .sheet .btn.danger-fill { --b: var(--red); color: #fff; } .btn.danger { color: var(--red); } .sheet { overflow: visible; }
+@media (min-width: 820px) { .chat-box { border: 0; border-radius: 0; } .nc-name { font-size: min(64px, 4.6vw); } }
+.msg.them { --b: #DFE7FB; } .compose button svg path { fill: #fff; } .card .btn.dark, .sheet .btn.dark { color: #fff; } .actions { row-gap: 18px; }
+[data-screen="ended"] .btn.dark { --b: var(--lamp); color: var(--on-lamp, var(--ink)); }
+.wait-time { font-size: min(150px, 35vw) !important; } .clock-opts .opt > :first-child { font-family: BoobestieBold, sans-serif; }
+@media (min-width: 820px) { .wait-time { font-size: min(230px, 32svh) !important; } }
+/* desk */
+.desk .btn { font-size: 20px; height: auto; min-height: 38px; padding: 9px 14px 6px; } .desk .card .btn { font-size: 25px; } .desk .gh, .desk .pair, .desk .rows li, .desk .thread.mini { border-radius: 0; } .desk .tabs button[data-tab] { border-radius: 0; } .desk .rows .btn:not(.dark), .desk .pair .btn:not(.dark) { --b: #DFE7FB; } .desk .group h2 { letter-spacing: 0; text-shadow: none; }
+.desk .pair { max-height: 80vh; padding-bottom: 0; } .desk .pair-actions { position: sticky; bottom: 0; background: #fff; margin: 0; padding: 12px 0 22px; } .desk .compare tr.same td { background: #E6EDFF; } .chat-who p { margin-top: 3px; }
+/* ---- cut paper: everything is blue paper, only ghosts are white, only light is yellow ---- */
+:root { --lh: .98; --sky: #1A2C6B; --txt: #FFFFFF; --pale: #FFFFFF; --soil: #101C4A; --straw: #7F9BE3; --rose: #6F8BD8; --stair: #8FA8EA; --hall: #6A87D6; --clay: #263C86; --ink: #0D1738; --lamp: #FFC83D; --moon: #FFC83D; --white: #FFFFFF; --deep: #0D1738; }
+html.day { --sky: #8FA8EA; --txt: #0D1738; --soil: #4A66B8; --moon: #FFC83D; }
+.boo > svg { filter: drop-shadow(3px 4px 0 rgba(8,16,42,.26)); } .room::before, .floor::before { border-top: 0; background: rgba(8,16,42,.2); } .st, .stairs .scene::after { border: 0; }
+.moon { filter: drop-shadow(3px 4px 0 rgba(8,16,42,.26)); } h1, h2, .words, .ask .q, .ghost-name { text-shadow: .025em .035em 0 rgba(8,16,42,.2); } .hero h1, .fireside h2, .porch h2 { text-shadow: .025em .035em 0 rgba(8,16,42,.5); }
+.swatch::after { opacity: .35; }
+.desk { --wall: #DCE5FB; --muted: #3A4A82; --rule: #C3D0F8; }

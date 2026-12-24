@@ -1,0 +1,46 @@
+/* The landing page as a stage: lettering painted right across the wall, the scene in the middle, words at the sides. */
+.fit { font-size: 60px; line-height: 1; letter-spacing: 0; }
+.fit > span, .fit b { display: block; white-space: nowrap; font-weight: 400; }
+.fit > span { font-size: calc((100vw - 2 * var(--pad)) / var(--w)); line-height: var(--lh, .9); }
+.fit b { display: inline; }
+.lead { max-width: 30em; }
+.hero-copy { padding-top: 66px; } .hero .lead { margin-top: 12px; }
+.moon { right: 18px; top: 8px; width: 54px; }
+.inner { padding-top: 26px; gap: 10px; } .copy .lead { margin-top: 10px; }
+.top .logo { font-size: 27px; } .words.fit { font-size: inherit; padding-bottom: 40px; max-width: none; } .hall .perch { bottom: 92px; right: 2%; width: 66px; } .things button { font-size: 26px; }
+.ask .q { font-size: min(15vw, 66px); line-height: .92; } .ghost-name { font-size: min(60px, calc((100vw - 2 * var(--pad)) / (var(--n, 14) * .55))); line-height: 1; margin: 14px 0 10px; flex-wrap: nowrap; }
+.ask { min-height: 9em; padding-top: 34px; }
+@media (max-width: 819px) { .porch .inner, .attic .inner, .dressing .inner, .fireside .inner, .hall .inner { padding-top: 34px; } .hall .copy .lead { font-size: 18px; } }
+
+@media (min-width: 820px) {
+  .fit > span { font-size: inherit; }
+  .fit.one { font-size: min(calc((min(100vw, 1560px) - 2 * var(--pad)) / var(--one)), 25svh); text-align: center; } .fit.one > span { display: inline; line-height: 1; }
+  /* outside: the house stands in the middle and splits the sentence */
+  .hero-copy { left: 0; top: 0; transform: none; width: 100%; height: 100%; padding: 0; pointer-events: none; } .hero-copy > * { pointer-events: auto; }
+  .hero { --side: calc((100vw - var(--hw)) / 2 - var(--pad) - 1.2vw); --hw: min(37vw, 66svh); }
+  .hero h1.fit { position: static; } .hero h1 > span { position: absolute; bottom: 25svh; width: var(--side); }
+  .hero h1 > span:first-child { left: var(--pad); } .hero h1 > span:last-child { right: var(--pad); }
+  .fit > span > b { display: block; } .hero h1 b, .porch h2 b { font-size: min(calc(var(--side) / var(--w)), 34svh); line-height: .86; }
+  .porch h2 b { font-size: min(calc(var(--side) / var(--w)), 21svh); }
+  .hero .lead, .hero .cta { position: absolute; top: calc(75svh + 12px); margin: 0; font-size: 21px; } .hero .lead { left: var(--pad); width: var(--side); } .hero .cta { right: calc(var(--pad) + var(--side)); transform: translateX(100%); font-size: 32px; padding: 17px 32px 14px; }
+  .house-box { position: absolute; left: 50%; right: auto; top: 92px; width: var(--hw); margin: 0 0 0 calc(var(--hw) / -2); }
+  .moon { left: auto; right: max(8vw, var(--pad)); top: 74px; width: 104px; }
+  /* rooms */
+  .inner, .hall .inner, .fireside .inner { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0 34px; padding: 74px var(--pad) 0; align-items: end; }
+  .copy { display: contents; } .inner h2.fit { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 0; }
+  .copy .lead { grid-column: 1; grid-row: 2; justify-self: start; max-width: 19em; margin: 0 0 74px; } .copy .more, .porch .copy .cta { grid-column: 3; grid-row: 2; margin: 0 0 74px; max-width: 22em; }
+  .pick { margin: 0; } .ghost-name { font-size: min(76px, calc(((100vw - min(46vw, 100svh - 224px)) / 2 - var(--pad) - 34px) / (var(--n, 14) * .55))); }
+  .scene, .attic .scene, .dressing .scene { grid-column: 2; grid-row: 2; align-self: end; width: min(46vw, calc(100svh - 74px - var(--used, 150px))); }
+  .fireside { --used: 190px; } .hearth { grid-column: 2; grid-row: 2; align-items: center; } .fireside .scene { width: min(50vw, calc((100svh - 330px) * 1.2)); } .talk { width: 100%; min-height: 152px; margin-bottom: -7%; }
+  .hall .inner { grid-template-rows: auto auto minmax(0, 1fr) auto; } .hall .copy .lead { grid-column: 1 / -1; justify-self: center; margin: 8px 0 0; text-align: center; max-width: none; } .things { grid-column: 1 / -1; grid-row: 3; align-self: center; max-width: 1060px; justify-self: center; } .thing { width: min(78%, 23svh); }
+  .hall .words.fit { grid-column: 1 / -1; grid-row: 4; padding: 0 0 26px; font-size: min(calc((min(100vw, 1560px) - 2 * var(--pad) - 210px) / var(--one)), 27svh); text-align: left; } .hall .perch { width: 170px; right: 40px; bottom: 14px; }
+  .stairs .inner { display: block; padding-top: 80px; } .stairs .copy { display: block; padding: 0; } .stairs .scene { position: absolute; right: 0; bottom: 0; width: min(50vw, calc((100svh - 70px) * .87)); } .ask { padding: 0; max-width: 60vw; } .ask .q { font-size: min(11vw, 21svh); line-height: .88; } .ask .o { font-size: 23px; margin-top: 16px; }
+  .porch { --side: calc((100vw - min(38vw, 62svh)) / 2 - var(--pad) - 4vw); } .porch .inner { grid-template-rows: minmax(0, 1fr); } .porch .inner h2.fit { position: static; } .porch h2 > span { position: absolute; bottom: 30svh; width: var(--side); } .porch h2 > span:first-child { left: var(--pad); } .porch h2 > span:last-child { right: var(--pad); }
+  .porch .scene, .porch .copy .lead, .porch .copy .cta { grid-row: 1; } .porch .scene { width: min(38vw, calc((100svh - 90px) * .91)); }
+  .foot { padding-inline: var(--pad); } .top { padding: 14px var(--pad); }
+}
+
+@media (min-width: 820px) { .ask { max-width: 47vw; } .ask .q { font-size: min(9.4vw, 20svh); } .ask.long .q { font-size: min(6.9vw, 14.5svh); } .ask .o { max-width: 36vw; } }
+@media (max-width: 819px) { .fit > span { font-size: min(calc((100vw - 2 * var(--pad)) / var(--w)), 15.5svh); } .ask.long .q { font-size: min(13vw, 58px); } .things button { font-size: min(26px, 6.1vw); white-space: nowrap; } .dressing .scene { width: min(100%, 440px, calc(100svh - 376px)); min-width: 270px; } }
+@media (min-width: 600px) and (max-width: 819px) { .ask .q { font-size: 104px; } .ask.long .q { font-size: 80px; } .things button { font-size: 32px; } .dressing .scene, .porch .scene { width: min(80vw, 47svh); } }
+@media (max-height: 700px) and (max-width: 599px) { .hall .perch { width: 50px; bottom: 80px; } }

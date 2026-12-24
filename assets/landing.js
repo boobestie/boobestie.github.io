@@ -9,7 +9,7 @@
 
   /* ---------- your ghost ---------- */
   const me = $(".me"), body = $(".me > div");
-  let colour = "#FBFCFF";
+  let colour = "#FFFFFF";
   const boo = new Boo(body, { face: "oh", hat: "cap", look: [.1, -.8] });
   const pos = { x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0 }; let raf = 0, last = 0;
   // change where the ghost lives, then let it travel from where it was
@@ -81,7 +81,7 @@
     const place = () => { stairPerch.style.left = `${((20 + s * 31 - 40) / 400) * 100}%`; stairPerch.style.top = `${((430 - s * 27 - 106) / 460) * 100}%`; };
     if (now === "stairs" && was >= 0) { moveTo(place); boo.hop(); } else place();
     $$(".st").forEach((e) => e.classList.toggle("lit", +e.dataset.i >= s));
-    $(".n", ask).textContent = `Question ${i + 1} of 11`; $(".q", ask).textContent = q.q;
+    $(".n", ask).textContent = `Question ${i + 1} of 11`; $(".q", ask).textContent = q.q; ask.classList.toggle("long", q.q.length > 24);
     $(".o", ask).textContent = q.s ? `Slide between “${q.s[0]}” and “${q.s[1]}”.` : q.o.slice(0, 4).map((o) => o.split(" · ")[0].replace(/, .*/, "")).join(" / ") + (q.o.length > 4 ? " / …" : "");
     ask.classList.remove("turn"); void ask.offsetWidth; if (was >= 0) ask.classList.add("turn");
   }
@@ -107,7 +107,7 @@
   };
 
   /* ---------- dressing room ---------- */
-  const COLOURS = [["#FBFCFF", "White"], ["#BDE8D0", "Mint"], ["#FFE48A", "Butter"], ["#BFE0F5", "Sky"], ["#FFC6D3", "Pink"], ["#FFD0A8", "Peach"]];
+  const COLOURS = [["#FFFFFF", "White"], ["#BDE8D0", "Mint"], ["#FFE48A", "Butter"], ["#BFE0F5", "Sky"], ["#FFC6D3", "Pink"], ["#FFD0A8", "Peach"]];
   const twin = $(".mirror [data-twin]"), twinBoo = new Boo(twin, { face: "happy", flip: true, arms: "wave", look: [1, .1] }), rail = $(".dressing .sheets"), dress = $(".dressing .scene");
   COLOURS.forEach(([c, n]) => { const b = document.createElement("button"); b.type = "button"; b.className = "swatch"; b.style.setProperty("--c", c); b.dataset.c = c; b.setAttribute("aria-label", `${n} sheet`); b.addEventListener("click", () => wear(b)); rail.append(b); });
   const press = () => $$(".swatch", rail).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === colour))); press();
@@ -123,6 +123,7 @@
   }
   const MOODS = ["sleepy", "shy", "chatty", "moody", "sunny", "misty", "lazy", "tiny", "spicy", "quiet", "chill", "dreamy", "giggly", "cosy", "curious"], THINGS = ["mochi", "otter", "mango", "chai", "noodle", "comet", "pickle", "koala", "dumpling", "waffle", "cactus", "pebble", "muffin", "taco", "moth", "biscuit"];
   const nameEl = $(".ghost-name"), sayName = $("#said");
+  const sized = (n) => nameEl.style.setProperty("--n", Math.max(12, n.length)); new MutationObserver(() => sized(sayName.textContent)).observe(sayName, { childList: true, characterData: true, subtree: true });
   function setName(n) { nameEl.replaceChildren(...[...n].map((c, i) => { const s = document.createElement("span"); s.textContent = c; if (!calm) s.animate([{ opacity: 0, transform: `translateY(${i % 2 ? -.5 : .5}em) rotate(${i % 2 ? 9 : -9}deg)` }, { opacity: 1, transform: "none" }], { duration: 360, delay: i * 18, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "backwards" }); return s; })); }
   $("[data-reroll]").addEventListener("click", () => { const n = `${pick(MOODS)}_${pick(THINGS)}${10 + Math.floor(Math.random() * 90)}`; setName(n); sayName.textContent = n; boo.hop().face(pick(["happy", "laugh", "oh", "glad"])); twinBoo.face(boo.mood).hop(); });
 

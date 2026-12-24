@@ -6,7 +6,7 @@
   const holder = $(".me"), host = holder.firstElementChild, boo = new Boo(host, { face: "sleep" });
   Boo.mount();
   const twin = $("[data-twin]"), twinBoo = new Boo(twin, { face: "happy", flip: true, arms: "wave", look: [1, .1] }), bestie = $(".bestie").boo;
-  let opened = 0, screen = "loading", colour = "#FBFCFF", busy = 0;
+  let opened = 0, screen = "loading", colour = "#FFFFFF", busy = 0;
 
   /* ---------- travelling between rooms ---------- */
   const pos = { x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0 }; let raf = 0, last = 0, was = null;
@@ -57,7 +57,7 @@
   const moment = $(".matched"), pairL = new Boo($(".l", moment), { face: "oh", arms: "wave", look: [1, 0] }), pairR = new Boo($(".r", moment), { face: "oh", arms: "wave", flip: true, look: [1, 0] });
   function met(match, me) {
     try { if (localStorage.getItem("boobestie:met") === String(match.id)) return; localStorage.setItem("boobestie:met", match.id); } catch { return; }
-    pairL.colour(me.colour === "#FFFFFF" ? "#FBFCFF" : me.colour); pairR.colour(match.partner_colour === "#FFFFFF" ? "#FBFCFF" : match.partner_colour); $("b", moment).textContent = match.partner_name; moment.showModal();
+    pairL.colour(me.colour === "#FFFFFF" ? "#FFFFFF" : me.colour); pairR.colour(match.partner_colour === "#FFFFFF" ? "#FFFFFF" : match.partner_colour); $("b", moment).textContent = match.partner_name; moment.showModal();
     setTimeout(() => { pairL.pose("cheer").face("laugh").squash().hop(); pairR.pose("cheer").face("laugh").squash().hop(); }, calm ? 0 : 1150);
     setTimeout(() => { pairL.pose("wave").face("glad").wave(); pairR.pose("wave").face("glad").wave(); }, calm ? 0 : 2300);
   }
@@ -65,7 +65,7 @@
 
   /* ---------- dressing room ---------- */
   function wear(c, quiet) {
-    if (!c || c === colour) return; colour = c; const fill = c === "#FFFFFF" ? "#FBFCFF" : c;
+    if (!c || c === colour) return; colour = c; const fill = c === "#FFFFFF" ? "#FFFFFF" : c;
     const done = () => { boo.colour(fill); twinBoo.colour(fill); if (!quiet) { boo.squash(); twinBoo.squash().face("glad"); mood("glad", "happy"); setTimeout(() => twinBoo.face("happy"), 1200); } };
     const b = $(`.swatch[data-c="${c}"]`), dress = $(".dress"); if (quiet || calm || !b?.offsetWidth) return done();
     const s = dress.getBoundingClientRect(), a = b.getBoundingClientRect(), g = host.getBoundingClientRect(), f = b.cloneNode(); f.className = "swatch flying"; f.removeAttribute("aria-pressed"); f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); delete f.dataset.c;

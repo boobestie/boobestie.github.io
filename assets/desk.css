@@ -1,4 +1,4 @@
-.desk { --muted: #4F5B6D; --rule: #BAC4D3; --paper: #F0F5FB; --field: #F6EFD6; --wall: #DCE2EC; --on: var(--ink); font-size: 17px; }
+.desk { --muted: #3754A2; --rule: #89A5E4; --paper: #B5C9F6; --field: #B0C5F4; --wall: #A4BBF0; --on: var(--ink); font-size: 17px; }
 .desk main { padding: 18px var(--pad) 60px; margin: 0 auto; }
 .desk h1 { font-size: 46px; }
 /* desk.html: the matching desk. Wider than the ghost screens. */

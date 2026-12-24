@@ -1,17 +1,15 @@
 /* boobestie: the house. Shared by the landing page, the app and the desk. */
-@font-face { font-family: Goudy; src: url(fonts/goudy.woff2) format("woff2"); font-display: swap; }
 /* Goudy only has old-style figures, where 11:11 reads as II:II, so figures come from EB Garamond */
-@font-face { font-family: Goudy; src: url(fonts/garamond-digits.woff2) format("woff2"); unicode-range: U+30-3A; size-adjust: 104%; font-display: swap; }
 @font-face { font-family: Alegreya; font-weight: 500; src: url(fonts/alegreya-sans-500.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Alegreya; font-weight: 700; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); font-display: swap; }
 :root {
-  --ink: #101A2E; --white: #FBFCFF; --lamp: #F5DB8B; --mustard: #CDB27C; --rose: #C5CEDB; --sage: #A6B4C8; --brick: #627693; --clay: #364761; --blue: #97A4B7; --teal: #445876; --oak: #D9CCB4;
-  --sky: #263954; --txt: #F6EFD6; --moon: #F5DB8B; --soil: #1B293E; --red: #9E2A1B;
-  --straw: #E6DEC5; --stair: #D6DDE8; --hall: #B8C2D1; --pale: #F6EFD6;
+  --ink: #0D1738; --white: #FFFFFF; --lamp: #FFC83D; --mustard: #C3D0F8; --rose: #92ACE8; --sage: #7B98DD; --brick: #4A69B7; --clay: #2A458F; --blue: #6E8CD5; --teal: #35529F; --oak: #B4C5F6;
+  --sky: #223A80; --txt: #B0C5F4; --moon: #FFC83D; --soil: #192E6E; --red: #9E2A1B;
+  --straw: #A1B9EF; --stair: #9FB8EE; --hall: #87A3E3; --pale: #B0C5F4;
   --serif: Goudy, "Goudy Old Style", Georgia, serif; --sans: Alegreya, "Trebuchet MS", system-ui, sans-serif;
   --pad: 22px; --ease: cubic-bezier(.2,.8,.2,1);
 }
-html.day { --sky: #CBD3E0; --txt: #101A2E; --moon: #F5DB8B; --soil: #8A9AB0; }
+html.day { --sky: #97B0EA; --txt: #0D1738; --moon: #FFC83D; --soil: #6584CF; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 500 19px/1.38 var(--sans); color: var(--ink); background: var(--sky); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
@@ -33,7 +31,7 @@ a { color: inherit; }
 .btn.lamp { background: var(--lamp); }
 .btn.sm { min-height: 44px; padding: 6px 16px 8px; font-size: 17px; }
 .btn:disabled { opacity: .5; cursor: default; }
-@media (hover: hover) { .btn:hover { background: var(--lamp); } .btn.dark:hover { background: #31445F; } .btn.lamp:hover { background: #F6EFD6; } }
+@media (hover: hover) { .btn:hover { background: var(--lamp); } .btn.dark:hover { background: #28438B; } .btn.lamp:hover { background: #B0C5F4; } }
 .ic { width: 21px; height: 21px; }
 
 .logo { display: inline-flex; align-items: center; gap: 9px; font: 400 26px/1 var(--serif); letter-spacing: -.02em; text-decoration: none; min-height: 44px; }
