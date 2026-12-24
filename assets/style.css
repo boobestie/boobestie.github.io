@@ -32,7 +32,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .slab { display: none; } .lift::before, .lift::after { content: none; }
 /* ---- cut paper: everything is blue paper, only ghosts are white, only light is yellow ---- */
 :root { --lh: .98; --sky: #1A2C6B; --txt: #FFFFFF; --pale: #FFFFFF; --soil: #101C4A; --straw: #7F9BE3; --rose: #6F8BD8; --stair: #8FA8EA; --hall: #6A87D6; --clay: #263C86; --ink: #0D1738; --lamp: #FFC83D; --moon: #FFC83D; --white: #FFFFFF; --deep: #0D1738; }
-html.day { --sky: #8FA8EA; --txt: #0D1738; --soil: #4A66B8; --moon: #FFC83D; }
+html.day { --sky: #8FA8EA; --txt: #0D1738; --soil: #6F8BD8; --moon: #FFC83D; }
 .boo > svg { filter: drop-shadow(3px 4px 0 rgba(8,16,42,.26)); } .room::before, .floor::before { border-top: 0; background: rgba(8,16,42,.2); } .st, .stairs .scene::after { border: 0; }
 .moon { filter: drop-shadow(3px 4px 0 rgba(8,16,42,.26)); } h1, h2, .words, .ask .q, .ghost-name { text-shadow: .025em .035em 0 rgba(8,16,42,.2); } .hero h1, .fireside h2, .porch h2 { text-shadow: .025em .035em 0 rgba(8,16,42,.5); }
 .swatch::after { opacity: .35; }

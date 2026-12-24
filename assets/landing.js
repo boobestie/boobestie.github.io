@@ -45,32 +45,22 @@
     if (name === now) return; now = name;
     const room = $(`[data-room="${name}"]`);
     moveTo(() => { rooms.forEach((r) => r.classList.toggle("now", r === room)); $(`[data-perch="${name}"]`).append(me); });
-    root.style.setProperty("--tone", tones[name] || "var(--txt)"); if (calm) root.classList.toggle("past", name !== "hero"); root.classList.toggle("home", name === "porch");
-    act[name](); if (!room.classList.contains("lit")) { room.classList.add("lit"); if (first[name] && (calm || name !== "attic")) first[name](); }
+    root.style.setProperty("--tone", tones[name] || "var(--txt)"); root.classList.toggle("home", name === "porch");
+    act[name](); if (!room.classList.contains("lit")) { room.classList.add("lit"); if (first[name] && name !== "attic") first[name](); }
     rooms.forEach((r) => r.classList.toggle("away", r !== room));
   }
 
   /* ---------- scrolling ---------- */
-  const opening = $(".opening"), attic = $(".attic"), hero = $(".hero"), box = $(".house-box"), climb = $(".climb"), heroCopy = $(".hero-copy"), topBar = $(".top"), inner = $(".attic .inner");
-  let rang = false, gable, vw, vh, step = -1, queued = false;
-  function measure() { vw = root.clientWidth; vh = calm ? innerHeight : $(".stage").clientHeight; box.style.transform = ""; const b = box.getBoundingClientRect(), h = hero.getBoundingClientRect(), k = b.width / 375, X = (x) => b.left - h.left + x * k, Y = (y) => b.top - h.top + (y + 50) * k; gable = { o: [X(188), Y(170)], p: [[188, 26], [30, 236], [346, 236]].map(([x, y]) => [X(x), Y(y)]) }; box.style.transformOrigin = `${188 / 3.75}% ${220 / 7.2}%`; }
+  const climb = $(".climb"), topBar = $(".top"), heroEnd = $(".hero .cta"), roof = $(".attic .gable");
+  let vh, copyEnd, step = -1, queued = false;
+  function measure() { vh = calm ? innerHeight : $(".stairs").clientHeight; copyEnd = heroEnd.getBoundingClientRect().bottom + scrollY - 20; }
   function scroll() {
-    queued = false; let name = "hero";
-    if (!calm) {
-      // the roof keeps pace with your finger from the first pixel, and the page takes over the moment the attic is open
-      const gone = Math.max(0, -opening.getBoundingClientRect().top), e = clamp(gone / (opening.offsetHeight - vh)), q = e * (1.3 - .3 * e), z = 1 + q * 1.5, up = Math.min(gone, opening.offsetHeight - vh) * .55;
-      const o = [gable.o[0], gable.o[1] - up], end = [[vw / 2, -vh * 1.15], [vw / 2 - vw * 1.45, vh * 1.03], [vw / 2 + vw * 1.45, vh * 1.03]];
-      const tri = gable.p.map((g, i) => [0, 1].map((a) => mix(o[a] + (g[a] - gable.o[a]) * z, end[i][a], q ** 1.5)));
-      box.style.transform = e > 0 && e < 1 ? `translateY(${-up.toFixed(1)}px) scale(${z.toFixed(4)})` : ""; heroCopy.style.transform = e > 0 && e < 1 ? `translateY(${-gone.toFixed(1)}px)` : ""; heroCopy.style.opacity = e ? clamp(1.25 - e * 4.6) : "";
-      // the bar at the top steps aside while the headline passes under it
-      const bar = e >= .34 ? 1 : clamp(1 - gone / 36); topBar.style.opacity = bar === 1 ? "" : bar; topBar.style.visibility = bar ? "" : "hidden"; root.classList.toggle("past", e >= .34); hero.style.visibility = e >= 1 ? "hidden" : "";
-      attic.style.visibility = e > .02 ? "visible" : ""; attic.style.opacity = clamp((e - .02) * 9); attic.style.clipPath = e >= 1 ? "none" : `polygon(${tri.map((t) => t.map((v) => v.toFixed(1) + "px").join(" ")).join(",")})`;
-      inner.style.transform = e >= 1 ? "" : `scale(${mix(.5, 1, q).toFixed(3)})`; inner.style.transformOrigin = `${mix(o[0], vw / 2, q)}px ${mix(o[1], vh / 2, q)}px`;
-      if (e > .02) name = "attic"; if (e > .7 && !rang) { rang = true; first.attic(); }
-      const c = climb.getBoundingClientRect(); if (c.top < vh * .5 && c.bottom > vh * .5) setStep(Math.round(clamp(-c.top / (c.height - vh)) * 10));
-    }
-    let best = Infinity; for (const r of rooms) { const n = r.dataset.room; if (!calm && (n === "hero" || n === "attic")) { if (opening.getBoundingClientRect().bottom > vh * .5) { enter(name); return; } continue; } const b = r.getBoundingClientRect(); if (b.top < vh * .5 && b.bottom >= vh * .5) { name = n; best = 0; } } 
-    if (best === Infinity && !calm) name = now || "hero";
+    queued = false;
+    // the bar at the top steps aside while the headline passes under it
+    const y = scrollY, bar = y > copyEnd ? 1 : clamp(1 - y / 36); topBar.style.opacity = bar === 1 ? "" : bar; topBar.style.visibility = bar ? "" : "hidden"; root.classList.toggle("past", y > copyEnd);
+    if (!calm) { const c = climb.getBoundingClientRect(); if (c.top < vh * .5 && c.bottom > vh * .5) setStep(Math.round(clamp(-c.top / (c.height - vh)) * 10)); }
+    // you are in the last room whose top has passed the middle of the screen; the attic starts under its roof
+    let name = "hero"; for (const r of rooms) { const n = r.dataset.room; if (r.getBoundingClientRect().top + (n === "attic" ? roof.clientHeight : 0) < vh * .5) name = n; }
     enter(name);
   }
   let y0 = scrollY; addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - y0) > 6) { root.classList.toggle("down", y > y0 && y > 200); y0 = y; } }, { passive: true });
@@ -108,6 +98,8 @@
     hall() { $$(".things button").forEach((b, i) => setTimeout(() => { b.classList.add("covered"); b.setAttribute("aria-pressed", "true"); if (now === "hall") { boo.look(-.8 + i * .3, -.8); if (i === 3) setTimeout(() => now === "hall" && boo.face("laugh").pose("cheer").hop(), 700); } }, calm ? 0 : 500 + i * 420)); },
     fireside() { talk(); },
   };
+  // the clock starts to spin once you can see it
+  if ("IntersectionObserver" in window) { const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); first.attic(); } }, { threshold: .5 }); seen.observe(clock); }
 
   /* ---------- dressing room ---------- */
   const COLOURS = [["#FFFFFF", "White"], ["#BDE8D0", "Mint"], ["#FFE48A", "Butter"], ["#BFE0F5", "Sky"], ["#FFC6D3", "Pink"], ["#FFD0A8", "Peach"]];

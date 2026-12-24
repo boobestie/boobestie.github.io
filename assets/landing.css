@@ -37,13 +37,14 @@ body { overflow-x: clip; transition: background .6s; }
 @keyframes on { 0%, 38% { fill-opacity: .86; } 42% { fill-opacity: .25; } 47% { fill-opacity: .75; } 56%, 100% { fill-opacity: 0; } }
 @keyframes puff { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
-/* the gable opens: with JS, the hero and the attic share one pinned stage */
-.pin .opening { height: 185svh; }
-.pin .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.pin .hero, .pin .attic { position: absolute; inset: 0; min-height: 0; height: 100%; }
-.pin .attic { visibility: hidden; z-index: 1; }
-.room.now.attic { z-index: 1; }
-.pin .attic .inner { will-change: transform; }
+/* the attic comes up from below, under its own big roof. Nothing is pinned, so it always moves with the page. */
+:root { --gable: min(44vw, 380px); }
+.hero { padding-bottom: calc(var(--gable) - 24px); }
+.attic { margin-top: calc(-1 * var(--gable)); z-index: 2; min-height: calc(100svh + var(--gable)) !important; background: none !important; }
+.attic .wall, .attic::after { clip-path: polygon(50% 0, 100% var(--gable), 100% 100%, 0 100%, 0 var(--gable)); }
+.attic .wall { position: absolute; inset: 0; background: var(--straw) url(art/planks.svg) 50% 0 / 600px; }
+.attic .gable { position: absolute; left: 0; top: 0; width: 100%; height: var(--gable); overflow: visible; }
+.attic .inner { padding-top: calc(var(--gable) + 46px) !important; }
 
 /* ---------- rooms ---------- */
 .room { position: relative; min-height: 100svh; color: var(--ink); display: flex; }

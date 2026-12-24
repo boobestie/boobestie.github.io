@@ -74,7 +74,7 @@
   class Boo {
     constructor(host, o = {}) {
       this.host = host; host.boo = this; host.classList.add("boo");
-      const svg = (this.svg = el("svg", { viewBox: "-10 -24 144 168", "aria-hidden": "true", focusable: "false" }, host));
+      const svg = (this.svg = el("svg", { viewBox: "-10 -24 144 168", "aria-hidden": "true", focusable: "false", ...(host instanceof SVGElement ? { width: 144, height: 168 } : {}) }, host));
       this.root = el("g", { transform: o.flip ? "translate(100 0) scale(-1 1)" : "" }, svg);
       this.fillP = el("path", {}, this.root); this.shadeP = el("path", { fill: "#223A80", "fill-opacity": ".16" }, this.root); this.lineP = el("path", { fill: K }, this.root);
       this.foldP = el("path", { fill: K, opacity: ".8" }, this.root);

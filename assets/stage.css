@@ -16,8 +16,9 @@
   .fit > span { font-size: inherit; }
   .fit.one { font-size: min(calc((min(100vw, 1560px) - 2 * var(--pad)) / var(--one)), 25svh); text-align: center; } .fit.one > span { display: inline; line-height: 1; }
   /* outside: the house stands in the middle and splits the sentence */
-  .hero-copy { left: 0; top: 0; transform: none; width: 100%; height: 100%; padding: 0; pointer-events: none; } .hero-copy > * { pointer-events: auto; }
-  .hero { --side: calc((100vw - var(--hw)) / 2 - var(--pad) - 1.2vw); --hw: min(37vw, 66svh); }
+  .hero-copy { left: 0; top: 0; transform: none; width: 100%; height: 100svh; padding: 0; pointer-events: none; } .hero-copy > * { pointer-events: auto; }
+  .hero { --side: calc((100vw - var(--hw)) / 2 - var(--pad) - 1.2vw); --hw: min(37vw, 66svh); min-height: calc(92px + var(--hw) * 1.92 + var(--gable) - 24px); padding-bottom: 0; }
+  .attic .inner { padding-top: calc(var(--gable) + 74px) !important; }
   .hero h1.fit { position: static; } .hero h1 > span { position: absolute; bottom: 25svh; width: var(--side); }
   .hero h1 > span:first-child { left: var(--pad); } .hero h1 > span:last-child { right: var(--pad); }
   .fit > span > b { display: block; } .hero h1 b, .porch h2 b { font-size: min(calc(var(--side) / var(--w)), 34svh); line-height: .86; }
