@@ -45,22 +45,25 @@
     if (name === now) return; now = name;
     const room = $(`[data-room="${name}"]`);
     moveTo(() => { rooms.forEach((r) => r.classList.toggle("now", r === room)); $(`[data-perch="${name}"]`).append(me); });
-    root.style.setProperty("--tone", tones[name] || "var(--txt)"); root.classList.toggle("past", name !== "hero"); root.classList.toggle("home", name === "porch");
+    root.style.setProperty("--tone", tones[name] || "var(--txt)"); if (calm) root.classList.toggle("past", name !== "hero"); root.classList.toggle("home", name === "porch");
     act[name](); if (!room.classList.contains("lit")) { room.classList.add("lit"); if (first[name] && (calm || name !== "attic")) first[name](); }
     rooms.forEach((r) => r.classList.toggle("away", r !== room));
   }
 
   /* ---------- scrolling ---------- */
-  const opening = $(".opening"), attic = $(".attic"), hero = $(".hero"), box = $(".house-box"), climb = $(".climb"), heroCopy = $(".hero-copy"), inner = $(".attic .inner");
+  const opening = $(".opening"), attic = $(".attic"), hero = $(".hero"), box = $(".house-box"), climb = $(".climb"), heroCopy = $(".hero-copy"), topBar = $(".top"), inner = $(".attic .inner");
   let rang = false, gable, vw, vh, step = -1, queued = false;
   function measure() { vw = root.clientWidth; vh = calm ? innerHeight : $(".stage").clientHeight; box.style.transform = ""; const b = box.getBoundingClientRect(), h = hero.getBoundingClientRect(), k = b.width / 375, X = (x) => b.left - h.left + x * k, Y = (y) => b.top - h.top + (y + 50) * k; gable = { o: [X(188), Y(170)], p: [[188, 26], [30, 236], [346, 236]].map(([x, y]) => [X(x), Y(y)]) }; box.style.transformOrigin = `${188 / 3.75}% ${220 / 7.2}%`; }
   function scroll() {
     queued = false; let name = "hero";
     if (!calm) {
-      const p = clamp(-opening.getBoundingClientRect().top / (opening.offsetHeight - vh)), e = clamp(p / .72), q = e * e * (3 - 2 * e), z = 1 + q * 1.5;
-      const o = gable.o, end = [[vw / 2, -vh * 1.15], [vw / 2 - vw * 1.45, vh * 1.03], [vw / 2 + vw * 1.45, vh * 1.03]];
-      const tri = gable.p.map((g, i) => [0, 1].map((a) => mix(o[a] + (g[a] - o[a]) * z, end[i][a], q ** 1.35)));
-      box.style.transform = e > 0 && e < 1 ? `scale(${z.toFixed(3)})` : ""; heroCopy.style.opacity = e ? clamp(1 - e * 2.6) : ""; hero.style.visibility = e >= 1 ? "hidden" : "";
+      // the roof keeps pace with your finger from the first pixel, and the page takes over the moment the attic is open
+      const gone = Math.max(0, -opening.getBoundingClientRect().top), e = clamp(gone / (opening.offsetHeight - vh)), q = e * (1.3 - .3 * e), z = 1 + q * 1.5, up = Math.min(gone, opening.offsetHeight - vh) * .55;
+      const o = [gable.o[0], gable.o[1] - up], end = [[vw / 2, -vh * 1.15], [vw / 2 - vw * 1.45, vh * 1.03], [vw / 2 + vw * 1.45, vh * 1.03]];
+      const tri = gable.p.map((g, i) => [0, 1].map((a) => mix(o[a] + (g[a] - gable.o[a]) * z, end[i][a], q ** 1.5)));
+      box.style.transform = e > 0 && e < 1 ? `translateY(${-up.toFixed(1)}px) scale(${z.toFixed(4)})` : ""; heroCopy.style.transform = e > 0 && e < 1 ? `translateY(${-gone.toFixed(1)}px)` : ""; heroCopy.style.opacity = e ? clamp(1.25 - e * 4.6) : "";
+      // the bar at the top steps aside while the headline passes under it
+      const bar = e >= .34 ? 1 : clamp(1 - gone / 36); topBar.style.opacity = bar === 1 ? "" : bar; topBar.style.visibility = bar ? "" : "hidden"; root.classList.toggle("past", e >= .34); hero.style.visibility = e >= 1 ? "hidden" : "";
       attic.style.visibility = e > .02 ? "visible" : ""; attic.style.opacity = clamp((e - .02) * 9); attic.style.clipPath = e >= 1 ? "none" : `polygon(${tri.map((t) => t.map((v) => v.toFixed(1) + "px").join(" ")).join(",")})`;
       inner.style.transform = e >= 1 ? "" : `scale(${mix(.5, 1, q).toFixed(3)})`; inner.style.transformOrigin = `${mix(o[0], vw / 2, q)}px ${mix(o[1], vh / 2, q)}px`;
       if (e > .02) name = "attic"; if (e > .7 && !rang) { rang = true; first.attic(); }
